@@ -1,0 +1,5 @@
+#!/system/bin/sh
+set -u
+self=$(readlink -f "$0" 2>/dev/null || printf '%s\n' "$0")
+prefix=$(CDPATH= cd -- "$(dirname -- "$self")/.." && pwd)
+exec "$prefix/bin/vim" -d "$@"

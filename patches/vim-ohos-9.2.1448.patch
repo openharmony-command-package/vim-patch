@@ -1,0 +1,68 @@
+diff --git a/runtime/defaults.vim b/runtime/defaults.vim
+index 9306af3..001b45c 100644
+--- a/runtime/defaults.vim
++++ b/runtime/defaults.vim
+@@ -67,16 +67,10 @@ sunmap Q
+ " Revert with ":iunmap <C-U>".
+ inoremap <C-U> <C-G>u<C-U>
+ 
+-" In many terminal emulators the mouse works just fine.  By enabling it you
+-" can position the cursor, Visually select and scroll with the mouse.
+-" Only xterm can grab the mouse events when using the shift key, for other
+-" terminals use ":", select text and press Esc.
++" Mouse reporting interferes with copy/paste on HarmonyOS terminals unless
++" explicitly enabled by the user's vimrc.
+ if has('mouse')
+-  if &term =~ 'xterm'
+-    set mouse=a
+-  else
+-    set mouse=nvi
+-  endif
++  set mouse=
+ endif
+ 
+ " Only do this part when Vim was compiled with the +eval feature.
+diff --git a/src/misc1.c b/src/misc1.c
+index bdb17b1..c123e7c 100644
+--- a/src/misc1.c
++++ b/src/misc1.c
+@@ -1586,7 +1586,8 @@ expand_env_esc(
+ 		    struct passwd *pw = (*dst == NUL)
+ 					? NULL : getpwnam((char *)dst + 1);
+ 
+-		    var = (pw == NULL) ? NULL : (char_u *)pw->pw_dir;
++		    var = (pw == NULL || pw->pw_dir == NULL || *pw->pw_dir == NUL)
++					? NULL : (char_u *)pw->pw_dir;
+ 		}
+ 		if (var == NULL)
+ #  endif
+diff --git a/src/optiondefs.h b/src/optiondefs.h
+index 3146838..173b2f9 100644
+--- a/src/optiondefs.h
++++ b/src/optiondefs.h
+@@ -2318,6 +2318,8 @@ static struct vimoption options[] =
+ #else
+ # if defined(MSWIN)
+ 			    (char_u *)"",	// set in set_init_1()
++# elif defined(__OHOS__)
++			    (char_u *)"/system/bin/sh",
+ # else
+ 			    (char_u *)"sh",
+ # endif
+diff --git a/src/os_unix.h b/src/os_unix.h
+index 476c9c2..c61282a 100644
+--- a/src/os_unix.h
++++ b/src/os_unix.h
+@@ -375,7 +375,11 @@ typedef struct dsc$descriptor   DESC;
+ # define TEMPNAMELEN    28
+ #else
+ // Try several directories to put the temp files.
+-# define TEMPDIRNAMES  "$TMPDIR", "/tmp", ".", "$HOME"
++# ifdef __OHOS__
++#  define TEMPDIRNAMES  "$TMPDIR", "/data/local/tmp", "/tmp", ".", "$HOME"
++# else
++#  define TEMPDIRNAMES  "$TMPDIR", "/tmp", ".", "$HOME"
++# endif
+ # define TEMPNAMELEN    256
+ #endif
+ 

@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "upstream": {
+    "repository": "https://github.com/vim/vim.git",
+    "version": "9.2.1448",
+    "tag": "v9.2.1448",
+    "commit": "f8e303cad58a7d3ff81e578456a4754852546315",
+    "checked_at": "2026-12-02"
+  },
+  "patch_sha256": "e2a28ee2e98e3eb4847f36aeaad40966247bdfd33a8ff268efda6ee50bd90528",
+  "targets": [
+    {
+      "arch": "arm64",
+      "status": "passed",
+      "binary_sha256": "8796b4d9b322e582a7ea94253892226189f1ea68262c5783de237e7dbe981a7c",
+      "archive_sha256": "7095bdd3708e8560a8f7b217a3103b9f3c8c5325b99a90ff80aa65a6e75e3246"
+    },
+    {
+      "arch": "armv7a",
+      "status": "passed",
+      "binary_sha256": "a433fd99626a28e4b2e5cf90fa16641fa0d64a5b53ce41cdcd52c0cf68a92fc2",
+      "archive_sha256": "eca00e9ec126abffdbc143d134cc04bb10137e6785cf5f39090bb128c85a618f"
+    },
+    {
+      "arch": "x86_64",
+      "status": "passed",
+      "binary_sha256": "50aacc481badfd66d7b8e9a27e2a66f77d354ad22f0365794a5de2a85002c0b1",
+      "archive_sha256": "1f8bdcc6d2dc4872b931b57e24e4a119ad8898b36f9a034d73c1be935d142f07"
+    }
+  ],
+  "native_tests_required": true
+}

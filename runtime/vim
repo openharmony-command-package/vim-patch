@@ -1,0 +1,29 @@
+#!/system/bin/sh
+set -u
+self=$(readlink -f "$0" 2>/dev/null || printf '%s\n' "$0")
+prefix=$(CDPATH= cd -- "$(dirname -- "$self")/.." && pwd)
+bin="$prefix/libexec/vim.bin"
+tmpbase=${TMPDIR:-/data/local/tmp}
+statebase=${OCP_STATE_DIR:-$tmpbase/ocp-vim-state}
+
+home_ok=0
+if [ -n "${HOME:-}" ] && [ -d "${HOME}" ]; then
+    probe="$HOME/.ocp_write_probe.$$"
+    if : >"$probe" 2>/dev/null; then
+        rm -f "$probe" 2>/dev/null || true
+        home_ok=1
+    fi
+fi
+if [ "$home_ok" -eq 0 ]; then
+    HOME="$statebase/home"
+    mkdir -p "$HOME" 2>/dev/null || true
+    export HOME
+fi
+
+export TMPDIR="$tmpbase"
+export VIM="$prefix/share/vim"
+export VIMRUNTIME="$prefix/share/vim/vim92"
+export TERMINFO="${TERMINFO:-$prefix/share/terminfo}"
+export TERM="${TERM:-xterm-256color}"
+
+exec "$bin" "$@"

@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "upstream": {
+    "repository": "https://github.com/vim/vim.git",
+    "version": "9.2.1448",
+    "tag": "v9.2.1448",
+    "commit": "f8e303cad58a7d3ff81e578456a4754852546315",
+    "checked_at": "2026-12-02"
+  },
+  "patch_sha256": "e2a28ee2e98e3eb4847f36aeaad40966247bdfd33a8ff268efda6ee50bd90528",
+  "scope": "clean detached upstream checkout, git apply --check, exact applied diff"
+}

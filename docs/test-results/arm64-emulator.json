@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "target": "127.0.0.1:5555",
+  "arch": "arm64",
+  "device_info": [
+    "Linux localhost 5.10.210 #1 SMP Wed Sep 2 17:55:59 CST 2026 aarch64 Toybox",
+    "emulator ",
+    "26"
+  ],
+  "signer": "binary-sign-tool.jar",
+  "upstream": {
+    "repository": "https://github.com/vim/vim.git",
+    "version": "9.2.1448",
+    "tag": "v9.2.1448",
+    "commit": "f8e303cad58a7d3ff81e578456a4754852546315",
+    "checked_at": "2026-12-02"
+  },
+  "patch_sha256": "e2a28ee2e98e3eb4847f36aeaad40966247bdfd33a8ff268efda6ee50bd90528",
+  "binary_sha256": "8796b4d9b322e582a7ea94253892226189f1ea68262c5783de237e7dbe981a7c",
+  "archive_sha256": "7095bdd3708e8560a8f7b217a3103b9f3c8c5325b99a90ff80aa65a6e75e3246",
+  "log_sha256": "b14bdfb2b60982879a6e4e0aa2972a8935e406b6f4a8da04a8b5cb1ce77711e4",
+  "tested_at": "2026-12-02T15:00:27.493401+00:00"
+}
